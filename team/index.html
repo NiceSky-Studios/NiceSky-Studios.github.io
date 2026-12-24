@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Our Team — NiceSky Studios</title>
-  <link rel="icon" type="image/jpeg" href="../nicesky-logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="/nicesky-logo.jpg" />
   <style>
     :root {
       --bg-top: #0b192c;
@@ -53,19 +53,8 @@
       border-radius: 50%;
     }
 
-    .cloud::before {
-      width: 110px;
-      height: 110px;
-      top: -42px;
-      left: 38px;
-    }
-
-    .cloud::after {
-      width: 140px;
-      height: 140px;
-      top: -58px;
-      right: 36px;
-    }
+    .cloud::before { width: 110px; height: 110px; top: -42px; left: 38px; }
+    .cloud::after { width: 140px; height: 140px; top: -58px; right: 36px; }
 
     .cloud.c1 { top: 14%; left: -300px; animation-duration: 46s; }
     .cloud.c2 { top: 44%; left: -340px; transform: scale(0.8); animation-duration: 58s; animation-delay: -18s; }
@@ -102,7 +91,6 @@
       text-decoration: none;
       color: var(--text);
       font-weight: 700;
-      letter-spacing: 0.01em;
     }
 
     .brand img {
@@ -126,9 +114,7 @@
       transition: color 0.2s ease;
     }
 
-    nav a:hover, nav a.active {
-      color: var(--accent);
-    }
+    nav a:hover, nav a.active { color: var(--accent); }
 
     .hero {
       max-width: 1080px;
@@ -141,7 +127,7 @@
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--card-border);
-      min-height: 210px;
+      min-height: 200px;
       display: flex;
       align-items: flex-end;
     }
@@ -163,16 +149,8 @@
       background: linear-gradient(180deg, rgba(11, 25, 44, 0.15) 0%, rgba(11, 25, 44, 0.88) 100%);
     }
 
-    .banner-overlay h1 {
-      font-size: clamp(1.85rem, 4vw, 2.75rem);
-      margin-bottom: 0.45rem;
-    }
-
-    .banner-overlay p {
-      color: var(--muted);
-      max-width: 62ch;
-      line-height: 1.55;
-    }
+    .banner-overlay h1 { font-size: clamp(1.85rem, 4vw, 2.75rem); margin-bottom: 0.45rem; }
+    .banner-overlay p { color: var(--muted); max-width: 62ch; line-height: 1.55; }
 
     .team-grid {
       max-width: 1080px;
@@ -197,20 +175,10 @@
       transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.2s ease;
     }
 
-    .member-card.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .member-card.visible { opacity: 1; transform: translateY(0); }
+    .member-card:hover { border-color: rgba(125, 211, 252, 0.45); }
 
-    .member-card:hover {
-      border-color: rgba(125, 211, 252, 0.45);
-    }
-
-    .member-top {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
+    .member-top { display: flex; align-items: center; gap: 0.9rem; }
 
     .member-avatar {
       width: 56px;
@@ -221,16 +189,8 @@
       flex-shrink: 0;
     }
 
-    .member-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .member-role {
-      font-size: 0.9rem;
-      color: var(--accent);
-      margin-top: 0.15rem;
-    }
+    .member-name { font-size: 1.15rem; font-weight: 700; }
+    .member-role { font-size: 0.9rem; color: var(--accent); margin-top: 0.15rem; }
 
     .member-badge {
       align-self: flex-start;
@@ -242,19 +202,9 @@
       border: 1px solid rgba(125, 211, 252, 0.28);
     }
 
-    .member-bio {
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.5;
-      flex: 1;
-    }
+    .member-bio { color: var(--muted); font-size: 0.95rem; line-height: 1.5; flex: 1; }
 
-    .member-links {
-      display: flex;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-      padding-top: 0.25rem;
-    }
+    .member-links { display: flex; gap: 0.85rem; flex-wrap: wrap; padding-top: 0.25rem; }
 
     .member-links a {
       color: var(--text);
@@ -264,9 +214,7 @@
       padding-bottom: 1px;
     }
 
-    .member-links a:hover {
-      color: var(--accent);
-    }
+    .member-links a:hover { color: var(--accent); }
 
     footer {
       max-width: 1080px;
@@ -281,10 +229,7 @@
       border-top: 1px solid var(--card-border);
     }
 
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-    }
+    footer a { color: var(--accent); text-decoration: none; }
   </style>
 </head>
 <body>
@@ -297,7 +242,7 @@
   <header>
     <div class="nav-wrap">
       <a class="brand" href="/">
-        <img src="../nicesky-logo.jpg" alt="NiceSky Studios logo" />
+        <img src="/nicesky-logo.jpg" alt="NiceSky Studios logo" />
         <span>NiceSky Studios</span>
       </a>
       <nav aria-label="Primary Navigation">
@@ -311,7 +256,7 @@
   <main>
     <section class="hero">
       <div class="banner-card">
-        <img class="banner-img" src="../nicesky-banner.png" alt="NiceSky Studios banner" />
+        <img class="banner-img" src="/nicesky-banner.png" alt="NiceSky Studios banner" />
         <div class="banner-overlay">
           <h1>Our Team</h1>
           <p>The creators and developers building NiceSky Studios tools and projects.</p>
@@ -337,7 +282,7 @@
         role: "Lead Creator & Developer",
         badge: "Core",
         bio: "Builds tools, apps, and experiments across NiceSky Studios.",
-        avatar: "../nicesky-logo.jpg",
+        avatar: "/nicesky-logo.jpg",
         links: [
           { label: "GitHub", url: "https://github.com/NiceSky-Studios" }
         ]
@@ -347,7 +292,7 @@
         role: "Tools & UI",
         badge: "Contributor",
         bio: "Helps shape interfaces, workflows, and creative utilities.",
-        avatar: "../nicesky-logo.jpg",
+        avatar: "/nicesky-logo.jpg",
         links: [
           { label: "Products", url: "/products/" }
         ]
@@ -366,7 +311,7 @@
 
       card.innerHTML = `
         <div class="member-top">
-          <img class="member-avatar" src="${member.avatar || "../nicesky-logo.jpg"}" alt="${member.name}" />
+          <img class="member-avatar" src="${member.avatar || "/nicesky-logo.jpg"}" alt="${member.name}" />
           <div>
             <div class="member-name">${member.name}</div>
             <div class="member-role">${member.role}</div>
