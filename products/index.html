@@ -127,7 +127,7 @@
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--card-border);
-      min-height: 200px;
+      min-height: 195px;
       display: flex;
       align-items: flex-end;
     }
@@ -151,6 +151,51 @@
 
     .banner-overlay h1 { font-size: clamp(1.85rem, 4vw, 2.75rem); margin-bottom: 0.45rem; }
     .banner-overlay p { color: var(--muted); max-width: 62ch; line-height: 1.55; }
+
+    .featured-wrap {
+      max-width: 1080px;
+      margin: 0 auto 2rem;
+      padding: 0 1.25rem;
+    }
+
+    .section-heading {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+      letter-spacing: 0.01em;
+    }
+
+    .featured-card {
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.14), rgba(11, 25, 44, 0.82));
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      border-radius: 18px;
+      padding: 1.65rem;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .featured-card.visible { opacity: 1; transform: translateY(0); }
+
+    .featured-top {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .featured-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #082032;
+    }
 
     .products-grid {
       max-width: 1080px;
@@ -189,14 +234,18 @@
     }
 
     .product-name { font-size: 1.2rem; font-weight: 700; }
-    .product-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.5; flex: 1; }
+    .featured-card .product-name { font-size: 1.45rem; }
+    .product-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.55; flex: 1; }
 
     .product-link {
       color: var(--accent);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
+      align-self: flex-start;
     }
+
+    .product-link:hover { text-decoration: underline; }
 
     footer {
       max-width: 1080px;
@@ -246,7 +295,15 @@
       </div>
     </section>
 
-    <section class="products-grid" id="products-grid" aria-label="Products"></section>
+    <section class="featured-wrap" id="featured-section" aria-label="Featured Product">
+      <h2 class="section-heading">Featured</h2>
+      <div id="featured-container"></div>
+    </section>
+
+    <section class="featured-wrap" style="margin-bottom: 0.5rem;">
+      <h2 class="section-heading">All Products</h2>
+    </section>
+    <section class="products-grid" id="products-grid" aria-label="All Products"></section>
   </main>
 
   <footer>
@@ -256,19 +313,24 @@
 
   <script>
     // =========================================================================
-    // EDIT PRODUCTS HERE: Add, remove, or reorder entries in this array.
+    // EDIT PRODUCTS HERE:
+    // - Set `featured: true` on the product you want in the Featured spotlight
+    //   (NiceAssistant is featured by default).
+    // - Add new `{ ... }` objects, edit descriptions/links, or reorder freely.
     // =========================================================================
     const PRODUCTS = [
       {
         name: "NiceAssistant",
         tag: "Assistant",
-        description: "Smart assistant tool built to help automate tasks and streamline daily work.",
-        linkLabel: "Learn more",
+        featured: true,
+        description: "Our flagship assistant built to help streamline tasks, answer questions, and keep daily workflows moving smoothly.",
+        linkLabel: "Explore NiceAssistant",
         url: "/"
       },
       {
         name: "NiceClip",
         tag: "Clips",
+        featured: false,
         description: "Fast clipping utility designed for capturing and organizing highlights.",
         linkLabel: "Learn more",
         url: "/"
@@ -276,6 +338,7 @@
       {
         name: "NicePNG",
         tag: "Images",
+        featured: false,
         description: "Clean image workflow tool focused on crisp PNG assets and quick edits.",
         linkLabel: "Learn more",
         url: "/"
@@ -283,6 +346,7 @@
       {
         name: "NiceKeys",
         tag: "Input",
+        featured: false,
         description: "Keyboard and shortcut utility for smoother control and productivity.",
         linkLabel: "Learn more",
         url: "/"
@@ -290,6 +354,7 @@
       {
         name: "GetTheCamera",
         tag: "Camera",
+        featured: false,
         description: "Camera access and capture tool for quick visual setups.",
         linkLabel: "Learn more",
         url: "/"
@@ -297,13 +362,31 @@
       {
         name: "NiceStreamer",
         tag: "Streaming",
+        featured: false,
         description: "Streaming companion built for live creators and broadcast workflows.",
         linkLabel: "Learn more",
         url: "/"
       }
     ];
 
+    const featuredContainer = document.getElementById("featured-container");
     const grid = document.getElementById("products-grid");
+
+    const featuredItem = PRODUCTS.find((item) => item.featured) || PRODUCTS[0];
+    if (featuredItem) {
+      const fCard = document.createElement("article");
+      fCard.className = "featured-card";
+      fCard.innerHTML = `
+        <div class="featured-top">
+          <span class="featured-pill">Featured</span>
+          ${featuredItem.tag ? `<span class="product-tag">${featuredItem.tag}</span>` : ""}
+        </div>
+        <div class="product-name">${featuredItem.name}</div>
+        <p class="product-desc">${featuredItem.description}</p>
+        ${featuredItem.url ? `<a class="product-link" href="${featuredItem.url}">${featuredItem.linkLabel || "Learn more"} →</a>` : ""}
+      `;
+      featuredContainer.appendChild(fCard);
+    }
 
     PRODUCTS.forEach((item) => {
       const card = document.createElement("article");
@@ -312,7 +395,7 @@
         ${item.tag ? `<span class="product-tag">${item.tag}</span>` : ""}
         <div class="product-name">${item.name}</div>
         <p class="product-desc">${item.description}</p>
-        ${item.url ? `<a class="product-link" href="${item.url}">${item.linkLabel || "View"} →</a>` : ""}
+        ${item.url ? `<a class="product-link" href="${item.url}">${item.linkLabel || "Learn more"} →</a>` : ""}
       `;
       grid.appendChild(card);
     });
@@ -328,7 +411,7 @@
       },
       { threshold: 0.12 }
     );
-    document.querySelectorAll(".product-card").forEach((el) => observer.observe(el));
+    document.querySelectorAll(".featured-card, .product-card").forEach((el) => observer.observe(el));
   </script>
 </body>
 </html>
