@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Team — NiceSky Studios</title>
+  <link rel="icon" type="image/jpeg" href="../nicesky-logo.jpg" />
+  <style>
+    :root {
+      --bg-top: #0b192c;
+      --bg-mid: #163a5f;
+      --bg-low: #2b6cb0;
+      --card-bg: rgba(11, 25, 44, 0.72);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #7dd3fc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-low) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .sky-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      width: 280px;
+      height: 76px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      filter: blur(2px);
+      animation: drift 42s linear infinite;
+    }
+
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .cloud::before {
+      width: 110px;
+      height: 110px;
+      top: -42px;
+      left: 38px;
+    }
+
+    .cloud::after {
+      width: 140px;
+      height: 140px;
+      top: -58px;
+      right: 36px;
+    }
+
+    .cloud.c1 { top: 14%; left: -300px; animation-duration: 46s; }
+    .cloud.c2 { top: 44%; left: -340px; transform: scale(0.8); animation-duration: 58s; animation-delay: -18s; }
+    .cloud.c3 { top: 72%; left: -320px; transform: scale(1.1); animation-duration: 52s; animation-delay: -31s; }
+
+    @keyframes drift {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 420px)); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 25, 44, 0.78);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent);
+    }
+
+    .hero {
+      max-width: 1080px;
+      margin: 2.25rem auto 1.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .banner-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      min-height: 210px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .banner-card img.banner-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+    }
+
+    .banner-overlay {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 2rem;
+      background: linear-gradient(180deg, rgba(11, 25, 44, 0.15) 0%, rgba(11, 25, 44, 0.88) 100%);
+    }
+
+    .banner-overlay h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      margin-bottom: 0.45rem;
+    }
+
+    .banner-overlay p {
+      color: var(--muted);
+      max-width: 62ch;
+      line-height: 1.55;
+    }
+
+    .team-grid {
+      max-width: 1080px;
+      margin: 0 auto 3.5rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .member-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.2s ease;
+    }
+
+    .member-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .member-card:hover {
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    .member-top {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .member-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--card-border);
+      flex-shrink: 0;
+    }
+
+    .member-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .member-role {
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-top: 0.15rem;
+    }
+
+    .member-badge {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(125, 211, 252, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+    }
+
+    .member-bio {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .member-links {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      padding-top: 0.25rem;
+    }
+
+    .member-links a {
+      color: var(--text);
+      font-size: 0.88rem;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(125, 211, 252, 0.5);
+      padding-bottom: 1px;
+    }
+
+    .member-links a:hover {
+      color: var(--accent);
+    }
+
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-top: 1px solid var(--card-border);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-bg" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img src="../nicesky-logo.jpg" alt="NiceSky Studios logo" />
+        <span>NiceSky Studios</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="/">Home</a>
+        <a href="/products/">Products</a>
+        <a href="/team/" class="active">Our Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="banner-card">
+        <img class="banner-img" src="../nicesky-banner.png" alt="NiceSky Studios banner" />
+        <div class="banner-overlay">
+          <h1>Our Team</h1>
+          <p>The creators and developers building NiceSky Studios tools and projects.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="team-grid" id="team-grid" aria-label="Team Members"></section>
+  </main>
+
+  <footer>
+    <span>NiceSky Studios</span>
+    <span><a href="/">Home</a> · <a href="/products/">Products</a></span>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // EDIT TEAM MEMBERS HERE: Add, remove, or reorder entries in this array.
+    // =========================================================================
+    const TEAM_MEMBERS = [
+      {
+        name: "Founder Name",
+        role: "Lead Creator & Developer",
+        badge: "Core",
+        bio: "Builds tools, apps, and experiments across NiceSky Studios.",
+        avatar: "../nicesky-logo.jpg",
+        links: [
+          { label: "GitHub", url: "https://github.com/NiceSky-Studios" }
+        ]
+      },
+      {
+        name: "Team Member Two",
+        role: "Tools & UI",
+        badge: "Contributor",
+        bio: "Helps shape interfaces, workflows, and creative utilities.",
+        avatar: "../nicesky-logo.jpg",
+        links: [
+          { label: "Products", url: "/products/" }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("team-grid");
+
+    TEAM_MEMBERS.forEach((member) => {
+      const card = document.createElement("article");
+      card.className = "member-card";
+
+      const linksHtml = (member.links || [])
+        .map((l) => `<a href="${l.url}" ${l.url.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>${l.label}</a>`)
+        .join("");
+
+      card.innerHTML = `
+        <div class="member-top">
+          <img class="member-avatar" src="${member.avatar || "../nicesky-logo.jpg"}" alt="${member.name}" />
+          <div>
+            <div class="member-name">${member.name}</div>
+            <div class="member-role">${member.role}</div>
+          </div>
+        </div>
+        ${member.badge ? `<span class="member-badge">${member.badge}</span>` : ""}
+        <p class="member-bio">${member.bio}</p>
+        ${linksHtml ? `<div class="member-links">${linksHtml}</div>` : ""}
+      `;
+
+      grid.appendChild(card);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".member-card").forEach((card) => observer.observe(card));
+  </script>
+</body>
+</html>
